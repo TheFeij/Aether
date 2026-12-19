@@ -1,5 +1,7 @@
 # Aether
 
+<img src="assets/icon.png" alt="Aether logo" width="120" />
+
 A fast, local-first desktop music player built in Rust with GPUI.
 
 Aether scans a folder of local audio, turns each subfolder into a playlist, reads embedded metadata and artwork, and plays your music with a clean dark interface.
