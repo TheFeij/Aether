@@ -37,6 +37,8 @@ fn generated_artwork(seed: u64, size: gpui::Pixels) -> AnyElement {
         .items_center()
         .justify_center()
         .size(size)
+        .rounded_xl()
+        .overflow_hidden()
         .bg(linear_gradient(
             135.0,
             linear_color_stop(from, 0.0),
@@ -115,6 +117,7 @@ pub fn artwork_element(
                 .child(
                     img(image)
                         .size(size)
+                        .rounded_xl()
                         .object_fit(ObjectFit::Cover)
                         .with_fallback(move || generated_artwork(fallback_seed, size)),
                 )
@@ -126,6 +129,7 @@ pub fn artwork_element(
                 .child(
                     img(image_path)
                         .size(size)
+                        .rounded_xl()
                         .object_fit(ObjectFit::Cover)
                         .with_fallback(move || generated_artwork(fallback_seed, size)),
                 )

@@ -100,6 +100,7 @@ pub fn play_pause_button(playing: bool) -> Stateful<Div> {
             .into_any_element()
     } else {
         div()
+            .ml(px(2.0))
             .text_color(theme::background())
             .text_base()
             .font_weight(FontWeight::BOLD)
