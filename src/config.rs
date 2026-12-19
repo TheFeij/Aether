@@ -14,8 +14,19 @@ pub struct Config {
     pub last_root: Option<PathBuf>,
 }
 
+/// Returns the standard per-user configuration path:
+/// `%APPDATA%\aether\config.json` on Windows;
+/// `$XDG_CONFIG_HOME/aether/config.json` or `~/.config/aether/config.json`
+/// elsewhere.
+#[cfg(target_os = "windows")]
+pub fn config_path() -> Option<PathBuf> {
+    let base = env::var_os("APPDATA").filter(|value| !value.is_empty())?;
+    Some(PathBuf::from(base).join(APP_CONFIG_DIR).join(CONFIG_FILENAME))
+}
+
 /// Returns the standard per-user Linux configuration path:
 /// `$XDG_CONFIG_HOME/aether/config.json` or `~/.config/aether/config.json`.
+#[cfg(not(target_os = "windows"))]
 pub fn config_path() -> Option<PathBuf> {
     let base = match env::var_os("XDG_CONFIG_HOME") {
         Some(value) if !value.is_empty() => PathBuf::from(value),
